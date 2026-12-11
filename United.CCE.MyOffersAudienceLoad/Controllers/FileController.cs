@@ -120,7 +120,7 @@ namespace United.CCE.MyOffersAudienceLoad.Controllers
                     string fileExtension = Path.GetExtension(audienceFile.FileName);
                     string fileNameOriginal = string.Empty;
                     string _fileName = string.Empty;
-                    _fileName = $"{audienceFile.FileName.Replace(fileExtension, "_")}{DateTime.Now.ToString("yyyyMMddHHmmss")}{fileExtension}";
+                    _fileName = $"{audienceFile.FileName.Replace(fileExtension, ":")}{DateTime.Now.ToString("yyyyMMddHHmmss")}{fileExtension}";
                     //fileNameOriginal = myOffersAudienceFileUpload?.OfferCode + "/" + "Input" + "/" + _fileName;
                     if (HttpContext.Request.Form.Keys.ToList()[1].ToString() == Constants.MyOffersHostingAudienceType.ToString())//audienceFile.FileName.ToLower().StartsWith("customermyoffershosting"))
                         fileNameOriginal = _appsettings.Value.myOffersS3UploadPath.CustomerMyOffersHosting + _fileName;
